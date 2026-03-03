@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class StatisticGenerator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of values: ");
+        int n = sc.nextInt();
+
+        int[] numbers = new int[n];
+        int sum = 0;
+
+        // Input values
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter value: ");
+            numbers[i] = sc.nextInt();
+            sum += numbers[i];
+        }
+
+        int max = numbers[0];
+        int min = numbers[0];
+
+        // Find max and min
+        for (int i = 1; i < n; i++) {
+            if (numbers[i] > max)
+                max = numbers[i];
+
+            if (numbers[i] < min)
+                min = numbers[i];
+        }
+
+        double average = (double) sum / n;
+
+        // Display statistics
+        System.out.println("\nTotal: " + sum);
+        System.out.println("Average: " + average);
+        System.out.println("Highest: " + max);
+        System.out.println("Lowest: " + min);
+
+        sc.close();
+    }
+}
